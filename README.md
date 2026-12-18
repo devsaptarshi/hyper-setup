@@ -4,13 +4,26 @@ One-command setup for a new Apple Silicon Mac.
 
 ## Install
 
-1. Copy this `hyper-setup` folder to the new Mac's home folder (AirDrop, USB, iCloud Drive or a private GitHub repo).
-2. Open the built-in **Terminal** app and run:
+In the built-in **Terminal** app on the new Mac:
 
+1. Install Homebrew (asks for your Mac password; also installs git):
+   ```
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   eval "$(/opt/homebrew/bin/brew shellenv)"
+   ```
+2. Sign in to GitHub and download this repo (it's private):
+   ```
+   brew install gh
+   gh auth login --web --git-protocol https
+   gh repo clone devsaptarshi/hyper-setup ~/hyper-setup
+   ```
+3. Run the installer:
    ```
    bash ~/hyper-setup/install.sh
    ```
-3. Open Hyper, wait ~30 seconds for plugins, then quit (Cmd+Q) and reopen.
+4. Open Hyper, wait ~30 seconds for plugins, then quit (Cmd+Q) and reopen.
+
+No GitHub? Copy the `hyper-setup` folder over by AirDrop or USB and start at step 3.
 
 Existing config files on the new Mac are backed up with a `.bak-<date>` suffix before being replaced.
 
@@ -32,10 +45,11 @@ In `~/.hyper.js`, near the top:
 
 ## Keeping it up to date
 
-If you change your setup on this Mac, run this to refresh the folder:
+If you change your setup on this Mac, run this to refresh the repo:
 
 ```
 cp ~/.hyper.js ~/hyper-setup/config/hyper.js
 cp ~/.zshrc ~/hyper-setup/config/zshrc
 cp ~/.config/starship.toml ~/hyper-setup/config/starship.toml
+cd ~/hyper-setup && git add -A && git commit -m "Update setup" && git push
 ```
