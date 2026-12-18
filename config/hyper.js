@@ -4,9 +4,10 @@
 // See https://hyper.is#cfg for all currently supported options.
 
 // ---- Color schemes: change THEME and save; Hyper updates instantly ----
-// Options: 'tokyo', 'dracula', 'matrix', 'synthwave', 'soft'
-const THEME = 'tokyo';
-const OPACITY = 0.90; // lower = more see-through, higher = more solid
+// Coder + eye-friendly: 'catppuccin', 'storm', 'rosepine', 'github', 'hacker'
+// Warm/soft: 'everforest', 'gruvbox', 'kanagawa'   Bold: 'tokyo', 'dracula', 'matrix', 'synthwave', 'soft'
+const THEME = 'catppuccin';
+const OPACITY = 0.96; // lower = more see-through, higher = more solid
 
 const rgba = (hex, a) => {
     const n = parseInt(hex.slice(1), 16);
@@ -39,6 +40,42 @@ const SCHEMES = {
     soft: scheme('#0C0C0E', '#EAEAEA', 'rgba(248,28,229,0.8)',
         '#1C1C1E', '#E5534B', '#57C26A', '#E0B341', '#5B9CF0', '#E05A8A', '#5CC4E0', '#D0D0D0',
         '#8A8A8A', '#FF7B72', '#7EE787', '#F2CC60', '#79C0FF', '#FF8FB8', '#8DDDF5', '#FFFFFF'),
+
+    // ---- Eye-friendly: warm, muted, no pure black or pure white ----
+    // Everforest Dark (sainnhe/everforest): soft green-grey, designed to protect eyes
+    everforest: scheme('#2D353B', '#D3C6AA', '#A7C080',
+        '#475258', '#E67E80', '#A7C080', '#DBBC7F', '#7FBBB3', '#D699B6', '#83C092', '#D3C6AA',
+        '#859289', '#E67E80', '#A7C080', '#DBBC7F', '#7FBBB3', '#D699B6', '#83C092', '#D3C6AA'),
+    // Gruvbox Dark (morhetz/gruvbox): warm retro browns, a bit more contrast
+    gruvbox: scheme('#282828', '#EBDBB2', '#FE8019',
+        '#3C3836', '#CC241D', '#98971A', '#D79921', '#458588', '#B16286', '#689D6A', '#A89984',
+        '#928374', '#FB4934', '#B8BB26', '#FABD2F', '#83A598', '#D3869B', '#8EC07C', '#EBDBB2'),
+    // Kanagawa Wave (rebelot/kanagawa.nvim): deep ink-blue with muted, painterly colors
+    kanagawa: scheme('#1F1F28', '#DCD7BA', '#C8C093',
+        '#16161D', '#C34043', '#76946A', '#C0A36E', '#7E9CD8', '#957FB8', '#6A9589', '#C8C093',
+        '#727169', '#E82424', '#98BB6C', '#E6C384', '#7FB4CA', '#938AA9', '#7AA89F', '#DCD7BA'),
+
+    // ---- Coder look + easy on the eyes ----
+    // Catppuccin Mocha (catppuccin/catppuccin): soothing pastels, hugely popular with devs
+    catppuccin: scheme('#1E1E2E', '#CDD6F4', '#F5E0DC',
+        '#45475A', '#F38BA8', '#A6E3A1', '#F9E2AF', '#89B4FA', '#F5C2E7', '#94E2D5', '#BAC2DE',
+        '#585B70', '#F38BA8', '#A6E3A1', '#F9E2AF', '#89B4FA', '#F5C2E7', '#94E2D5', '#A6ADC8'),
+    // Tokyo Night Storm (folke/tokyonight.nvim): the Tokyo look, lighter navy, lower contrast
+    storm: scheme('#24283B', '#C0CAF5', '#7AA2F7',
+        '#1D202F', '#F7768E', '#9ECE6A', '#E0AF68', '#7AA2F7', '#BB9AF7', '#7DCFFF', '#A9B1D6',
+        '#414868', '#F7768E', '#9ECE6A', '#E0AF68', '#7AA2F7', '#BB9AF7', '#7DCFFF', '#C0CAF5'),
+    // Rose Pine (rose-pine/rose-pine-theme): dark purple-black, muted rose and gold
+    rosepine: scheme('#191724', '#E0DEF4', '#EBBCBA',
+        '#26233A', '#EB6F92', '#31748F', '#F6C177', '#9CCFD8', '#C4A7E7', '#EBBCBA', '#E0DEF4',
+        '#6E6A86', '#EB6F92', '#31748F', '#F6C177', '#9CCFD8', '#C4A7E7', '#EBBCBA', '#E0DEF4'),
+    // GitHub Dark Dimmed (primer/github-vscode-theme): GitHub's own low-glare dark grey
+    github: scheme('#22272E', '#ADBAC7', '#539BF5',
+        '#545D68', '#F47067', '#57AB5A', '#C69026', '#539BF5', '#B083F0', '#39C5CF', '#909DAB',
+        '#636E7B', '#FF938A', '#6BC46D', '#DAAA3F', '#6CB6FF', '#DCBDFB', '#56D4DD', '#CDD9E5'),
+    // Soft Hacker: the green terminal vibe, but muted green on dark green-grey (not neon)
+    hacker: scheme('#121A16', '#9FE0B0', '#5FD38D',
+        '#1C2621', '#E07A7A', '#6FCF97', '#D9C27A', '#6FB3B8', '#9FCBA8', '#7FD4C1', '#B8E6C4',
+        '#4E6B5A', '#F09A9A', '#8FE0AE', '#E8D38F', '#8FCBD0', '#B9DEC2', '#9FE6D6', '#D6F5DE'),
 };
 
 module.exports = {
@@ -71,7 +108,7 @@ module.exports = {
         // `'BEAM'` for |, `'UNDERLINE'` for _, `'BLOCK'` for █
         cursorShape: 'BEAM',
         // set to `true` (without backticks and without quotes) for blinking cursor
-        cursorBlink: true,
+        cursorBlink: false,
         // color of the text
         foregroundColor: '#fff',
         // terminal background color
@@ -182,7 +219,7 @@ module.exports = {
     //   `hyperpower`
     //   `@company/project`
     //   `project#1.0.1`
-    plugins: ["verminal", "hyper-tabs-enhanced", "hyperpower"],
+    plugins: ["verminal", "hyper-tabs-enhanced"],
     // in development, you can create a directory under
     // `~/.hyper_plugins/local/` and include it here
     // to load it and avoid it being `npm install`ed

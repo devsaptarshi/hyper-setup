@@ -1,38 +1,38 @@
-# Minimal Tokyo Night prompt
+# Minimal prompt (uses the terminal palette, so it matches any Hyper scheme)
 add_newline = true
 format = "$directory$git_branch$git_status$nodejs$python$rust$golang$java$cmd_duration$line_break$character"
 
 [directory]
-style = "bold #7aa2f7"
+style = "bold blue"
 truncation_length = 3
 truncate_to_repo = true
 format = "[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
 symbol = " "
-style = "#bb9af7"
+style = "purple"
 format = "[$symbol$branch]($style) "
 
 [git_status]
-style = "#e0af68"
+style = "yellow"
 format = "([$all_status$ahead_behind]($style) )"
 
 [nodejs]
-format = "[ $version](#9ece6a) "
+format = "[ $version](green) "
 [python]
-format = "[ $version](#e0af68) "
+format = "[ $version](yellow) "
 [rust]
-format = "[ $version](#f7768e) "
+format = "[ $version](red) "
 [golang]
-format = "[ $version](#7dcfff) "
+format = "[ $version](cyan) "
 [java]
-format = "[ $version](#f7768e) "
+format = "[ $version](red) "
 
 [cmd_duration]
 min_time = 2000
-style = "#565f89"
+style = "bright-black"
 format = "[took $duration]($style) "
 
 [character]
-success_symbol = "[❯](#9ece6a)"
-error_symbol = "[❯](#f7768e)"
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"

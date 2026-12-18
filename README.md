@@ -1,6 +1,6 @@
-# Hyper terminal setup (Tokyo Night)
+# Hyper terminal setup (Catppuccin Mocha)
 
-One-command setup for a new Apple Silicon Mac.
+One-command setup for a new Apple Silicon Mac. Eye-friendly colors with a coder look: no pure black or white, near-solid background, steady cursor.
 
 ## Install
 
@@ -30,16 +30,16 @@ Existing config files on the new Mac are backed up with a `.bak-<date>` suffix b
 | File | Goes to | What it does |
 |---|---|---|
 | `Brewfile` | - | Hyper, JetBrains Mono Nerd Font, starship, eza, zsh plugins, fzf, zoxide, bat, ripgrep, fd, lazygit, tldr, fastfetch, btop |
-| `config/hyper.js` | `~/.hyper.js` | Tokyo Night (plus 4 other schemes), opacity, font, padding, cursor, plugins |
+| `config/hyper.js` | `~/.hyper.js` | 13 color schemes (Catppuccin active), opacity, font, padding, cursor, plugins |
 | `config/zshrc` | `~/.zshrc` | Aliases, history, fzf/zoxide/bat setup, autosuggestions, highlighting |
-| `config/starship.toml` | `~/.config/starship.toml` | Minimal prompt |
-| `config/tokyonight_night.tmTheme` | bat themes folder | Tokyo Night colors for `cat`/bat |
+| `config/starship.toml` | `~/.config/starship.toml` | Minimal prompt; colors follow the active scheme |
+| `config/tokyonight_night.tmTheme` | bat themes folder | Optional Tokyo Night theme for bat (bat follows the active scheme by default) |
 
 ## Quick tweaks
 
 In `~/.hyper.js`, near the top:
-- `const THEME = 'tokyo';` - also `'dracula'`, `'matrix'`, `'synthwave'`, `'soft'`
-- `const OPACITY = 0.90;` - lower is more see-through
+- `const THEME = 'catppuccin';` - coder + eye-friendly: `'storm'`, `'rosepine'`, `'github'`, `'hacker'`; warm: `'everforest'`, `'gruvbox'`, `'kanagawa'`; bold: `'tokyo'`, `'dracula'`, `'matrix'`, `'synthwave'`, `'soft'`
+- `const OPACITY = 0.96;` - lower is more see-through
 
 ## Keeping it up to date
 

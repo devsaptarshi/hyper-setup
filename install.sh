@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sets up Hyper + Tokyo Night terminal on a new Apple Silicon Mac.
+# Sets up Hyper + Catppuccin terminal on a new Apple Silicon Mac.
 # Usage:  bash ~/hyper-setup/install.sh
 set -e
 
