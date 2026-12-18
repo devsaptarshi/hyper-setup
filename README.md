@@ -11,11 +11,9 @@ In the built-in **Terminal** app on the new Mac:
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    eval "$(/opt/homebrew/bin/brew shellenv)"
    ```
-2. Sign in to GitHub and download this repo (it's private):
+2. Download this repo:
    ```
-   brew install gh
-   gh auth login --web --git-protocol https
-   gh repo clone devsaptarshi/hyper-setup ~/hyper-setup
+   git clone https://github.com/devsaptarshi/hyper-setup.git ~/hyper-setup
    ```
 3. Run the installer:
    ```
