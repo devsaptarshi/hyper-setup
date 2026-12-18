@@ -1,0 +1,55 @@
+export PATH="$HOME/.local/bin:$PATH"
+
+# ---- Terminal look (Tokyo Night) ----
+# Colored ls output
+export CLICOLOR=1
+export LSCOLORS=ExGxFxdaCxDaDahbadacec
+
+# ---- Homebrew extras ----
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -l --icons --git --group-directories-first'
+alias lt='eza --tree --level=2 --icons'
+eval "$(starship init zsh)"
+source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# ---- CLI tools (fzf, zoxide, bat, etc.) ----
+# History: bigger, shared across tabs, no duplicates
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
+
+# Up/Down arrows search history for commands starting with what you've typed
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+# fzf: Ctrl+R history, Ctrl+T files, Alt+C folders (Tokyo Night colors)
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_DEFAULT_OPTS="--height 40% --layout reverse --border rounded \
+  --color=bg+:#283457,bg:-1,border:#27a1b9,fg:#c0caf5,gutter:-1,header:#ff9e64 \
+  --color=hl:#2ac3de,hl+:#2ac3de,info:#545c7e,marker:#ff007c,pointer:#ff007c \
+  --color=prompt:#2ac3de,query:#c0caf5:regular,scrollbar:#27a1b9,spinner:#ff007c"
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
+source <(fzf --zsh)
+
+# zoxide: `z name` jumps to a folder you've visited, `zi` picks with fzf
+eval "$(zoxide init zsh)"
+
+# bat: syntax-highlighted cat
+export BAT_THEME="tokyonight_night"
+alias cat='bat --paging=never'
+
+# Handy shortcuts
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias reload='source ~/.zshrc && echo "zshrc reloaded"'
+alias lg='lazygit'
+alias top='btop'
+
+# Syntax highlighting must stay last
+source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

@@ -1,0 +1,38 @@
+# Minimal Tokyo Night prompt
+add_newline = true
+format = "$directory$git_branch$git_status$nodejs$python$rust$golang$java$cmd_duration$line_break$character"
+
+[directory]
+style = "bold #7aa2f7"
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = " "
+style = "#bb9af7"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#e0af68"
+format = "([$all_status$ahead_behind]($style) )"
+
+[nodejs]
+format = "[ $version](#9ece6a) "
+[python]
+format = "[ $version](#e0af68) "
+[rust]
+format = "[ $version](#f7768e) "
+[golang]
+format = "[ $version](#7dcfff) "
+[java]
+format = "[ $version](#f7768e) "
+
+[cmd_duration]
+min_time = 2000
+style = "#565f89"
+format = "[took $duration]($style) "
+
+[character]
+success_symbol = "[❯](#9ece6a)"
+error_symbol = "[❯](#f7768e)"
